@@ -1,0 +1,362 @@
+\documentclass[twocolumn,10pt,a4paper]{article}
+
+% ---------- Typography & Page Geometry ----------
+\usepackage[a4paper,top=2.0cm,bottom=2.1cm,left=1.65cm,right=1.65cm,columnsep=0.65cm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[round,authoryear]{natbib}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{flushend}
+
+% ---------- Journal Styling ----------
+\definecolor{jnavy}{HTML}{1B3B6F}
+\definecolor{jslate}{HTML}{4A5568}
+\definecolor{jrule}{HTML}{CBD5E1}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=jnavy,
+  citecolor=jnavy,
+  urlcolor=jnavy,
+  pdftitle={Independent Multi-Archive and Within-Scan Verification of the Claimed 865.68 nm Narrowband Transient in TYC 5808-328-1 (Gaia DR4 6840450861648293504)},
+  pdfauthor={Siam Siraji and Neon}
+}
+
+\titleformat{\section}{\normalfont\large\bfseries\color{jnavy}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{black}}{\thesubsection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{jslate}\textit{Siraji \& Neon}: Independent Verification of the TYC 5808-328-1 865.68\,nm Gaia DR4 Claim}
+\fancyhead[R]{\footnotesize\color{jslate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{jrule}\leaders\hrule height \headrulewidth\hfill}}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\scshape\color{jnavy}Independent Archival Verification Study \hfill December 2026}
+  \fancyfoot[C]{\footnotesize\color{jslate}\thepage}
+  \renewcommand{\headrulewidth}{0.8pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{jnavy}\leaders\hrule height \headrulewidth\hfill}}
+}
+
+\newcommand{\gaia}{\textit{Gaia}}
+\newcommand{\target}{TYC\,5808-328-1}
+\newcommand{\gid}{\texttt{6840450861648293504}}
+\newcommand{\kms}{\,\mathrm{km\,s}^{-1}}
+
+\begin{document}
+
+% ---------- Two-column Title & Structured Abstract ----------
+\twocolumn[
+\begin{@twocolumnfalse}
+\thispagestyle{firstpage}
+\vspace*{2pt}
+{\LARGE\bfseries\color{jnavy} Independent Multi-Archive and Within-Scan Verification of the Claimed 865.68\,nm Narrowband Transient in TYC\,5808-328-1 (Gaia DR4 6840450861648293504)\par}
+\vspace{8pt}
+{\large\bfseries Siam Siraji$^{1}$ and Neon$^{2}$\par}
+\vspace{3pt}
+{\small\color{jslate}
+$^{1}$Independent Researcher, Astrophysics \& Data Analysis (Corresponding Author)\\
+$^{2}$Research Collaborator, Computational Analysis \& Archival Verification\\
+\textit{Received: 13 December 2026 \quad|\quad Public Data \& Code Repository: \url{https://github.com/SSJ2024/tyc5808-gaia-dr4-verification}}
+\par}
+\vspace{9pt}
+\noindent\color{jnavy}\rule{\textwidth}{0.8pt}\color{black}
+\vspace{5pt}
+
+\begin{center}
+\textbf{\small ABSTRACT}
+\end{center}
+\vspace{-4pt}
+{\small
+\noindent\textbf{\textit{Context.}} Following the public release of \gaia\ Data Release~4 (DR4), a technosignature candidate was reported on Skydex (\texttt{PR\,975}) and circulated widely on X, claiming two narrowband emission spikes near $865.68\,\mathrm{nm}$ (stellar rest frame, vacuum) in two Radial Velocity Spectrometer (RVS) epoch spectra of the solar-metallicity subgiant \target\ (\gaia\ DR4 \gid; $G=11.005$, $d\approx 343\,\mathrm{pc}$, $\mathrm{RV}=-31.82\kms$) separated by $46.80\,\mathrm{d}$ in late 2016.\\
+\textbf{\textit{Aims.}} We perform four independent verification tests not included in the original claim: (1) a same-transit neighbour RVS audit across both hit scans; (2) an examination of \gaia\ DR4 BP/RP (XP) epoch spectrophotometry covering the hit dates; (3) a multi-archive ground-based spectroscopic search (RAVE, GALAH, APOGEE, SDSS-V BOSS, LAMOST, and DESI); and (4) an exhaustive all-wavelength, within-star spike census across all 42 RVS epochs of \target.\\
+\textbf{\textit{Methods.}} Every measurement is computed directly from primary public data: the Flatiron Institute Bhumi single-source HDF5, official ESA \gaia\ DR4 Golden Sample RVS and XP Parquet shards, ESA TAP metadata, the official \gaia\ DR4 RP dispersion model, the primary RAVE DR6 FITS spectrum, and live queries to NOIRLab Data Lab, SDSS DR17/DR19, GAVO, and VizieR CfA. Pixel-to-pixel autocorrelation in RVS epoch spectra is explicitly measured and calibrated.\\
+\textbf{\textit{Results.}} (1) Across $349$ Hit-1 neighbours ($89$ same CCD row) and $286$ Hit-2 neighbours ($53$ same CCD row), zero neighbours show a $\geq 4.0\sigma$ spike at $865.525\text{--}865.650\,\mathrm{nm}$ and stacked residuals are flat ($+0.0024\pm 0.0044$ and $-0.0015\pm 0.0073$), ruling out a scan-wide fixed-wavelength ghost. However, $278/286$ ($97.2\%$) of Hit-2 neighbours exhibit severe noise inflation (median $1.91\times$, up to $17.64\times$, matching Venus stray light at $\sim 30'$), and $1.38\%$ ($4/290$, Hit~1) to $2.12\%$ ($5/236$, Hit~2) of clean 3-CCD neighbours show unflagged $\geq 5.0\sigma$ positive spikes elsewhere in $846\text{--}870\,\mathrm{nm}$. (2) Full 60-sample RP epoch spectra exist for \emph{both} exact hit transits ($23\text{--}24\,\mathrm{s}$ pre-RVS) and show no excess at $865.585\,\mathrm{nm}$ ($-0.57\%$ and $-1.28\%$), but RP's $12.40\,\mathrm{nm\,pixel}^{-1}$ dispersion dilutes a $0.022\text{--}0.029\,\mathrm{nm}$ equivalent-width line to $\sim +0.10\text{--}0.14\%$ ($\sim 0.1\text{--}0.3\sigma$), making RP physically insensitive. (3) The 2009-09-24 RAVE DR6 spectrum (\texttt{20090924\_2158m12\_143}, $\mathrm{SNR}=39$) shows zero emission at $865.680\,\mathrm{nm}$ rest vacuum ($3\sigma$ limit $\mathrm{EW}<0.0047\,\mathrm{nm}$, $4.7\text{--}6.2\times$ deeper than the \gaia\ spikes), and no spectra exist in GALAH DR3, APOGEE DR17/DR19, SDSS-V BOSS DR19, LAMOST DR5--DR7, or DESI EDR/DR1 (GALAH DR4 could not be reached due to a Data Central timeout); this excludes steady 2009 emission but cannot disprove an intermittent burst. (4) Across all $42$ epochs $\times\, 937$ interior bins ($39,085$ epoch-bins), lag-1 pixel correlation ($r=0.226$) broadens matched-filter noise by $1.151\times$, placing Hit~1 ($+5.02\sigma_{\mathrm{cal}}$) and Hit~2 ($+4.83\sigma_{\mathrm{cal}}$) as the \emph{only two} positive peaks $\geq 4.5\sigma_{\mathrm{cal}}$ in the star's entire 5-year RVS time series, though Hit~2 also contains the dataset's worst 1-pixel negative outlier ($-4.31\sigma$ at $865.300\,\mathrm{nm}$).\\
+\textbf{\textit{Conclusions.}} Overall, the evidence for a real external signal stays roughly unchanged---leaning slightly weaker on balance---and remains unproven. While the within-star census confirms the target's general quietness and rules out a scan-wide $865.6\,\mathrm{nm}$ ghost, the degraded Venus stray-light environment of Hit~2 and the $\sim 1\text{--}2\%$ per-epoch survival rate of $\geq 5\sigma$ 3-CCD spikes in same-scan neighbours leave a localized instrumental/particle origin unexcluded. Only the unpublished individual RVS1/RVS2/RVS3 single-CCD strips from ESA DPAC CU6, or an independent repeat detection, can decisively settle the claim.
+\par}
+\vspace{5pt}
+{\small\noindent\textbf{Key words:} techniques: spectroscopic -- instrumentation: spectrographs -- stars: individual: TYC\,5808-328-1 -- extraterrestrial intelligence -- surveys\par}
+\vspace{6pt}
+\noindent\color{jnavy}\rule{\textwidth}{0.8pt}\color{black}
+\vspace{10pt}
+\end{@twocolumnfalse}
+]
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+The public release of \gaia\ Data Release~4 \citep[DR4;][]{gaia2026dr4} provides, for the first time at large scale, epoch-resolved Radial Velocity Spectrometer \citep[RVS; $846\text{--}870\,\mathrm{nm}$, $R \approx 11{,}500$;][]{sartoretti2026rvs,blomme2026rvs} and BP/RP (XP) spectrophotometric time series across a $5.5\,\mathrm{yr}$ baseline (2014--2019). Shortly after DR4 became accessible, \citet{buccellato2026skydex} published a technosignature candidate entry (\texttt{skydex.org/pr/975}) that circulated rapidly on X and public astrophysics forums, reporting two narrowband emission spikes near $865.68\,\mathrm{nm}$ (stellar rest-frame vacuum) in the quiet solar-metallicity subgiant \target\ (\gaia\ DR4 \gid; $\alpha = 329.553383^{\circ}$, $\delta = -13.903026^{\circ}$, $G = 11.005$, $\varpi = 2.9130 \pm 0.0100\,\mathrm{mas}$, $\mathrm{RV} = -31.825 \pm 0.192\kms$).
+
+The claim rests on two unflagged 3-CCD RVS transits separated by $46.80\,\mathrm{d}$ in late 2016: Hit~1 on 2016 November~14 ($22{:}14{:}16\,\mathrm{UTC}$, \texttt{transit\_id = 61549020668122675}) in the Preceding Field of View (PFoV) and Hit~2 on 2016 December~31 ($17{:}26{:}17\,\mathrm{UTC}$, \texttt{transit\_id = 64137114522928796}) in the Following Field of View (FFoV), with peak amplitudes of $+25\%$ to $+37\%$ above continuum. Because the two transits traversed opposite telescopes, distinct across-scan CCD rows ($\Delta\zeta = 13.58'$), and different barycentric orbital velocities ($\Delta v_{\mathrm{bary}} \approx +8.1\kms$), yet peak on the same published barycentric pixel, fixed pixel defects and static optical ghosts were argued to be disfavoured, leaving grazing single-CCD cosmic rays or unmasked instrumental artefacts as the primary non-astrophysical competitors.
+
+Independent vetting is essential before extraordinary interpretations are entertained. Here we report four targeted checks that were absent from the initial claim:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \textbf{Same-transit neighbours:} auditing hundreds of stars scanned by \gaia\ RVS in the exact same time windows and detector rows during Hit~1 and Hit~2;
+  \item \textbf{XP epoch spectrophotometry:} inspecting \gaia\ DR4 BP/RP epoch spectra covering the hit dates to test for any contemporaneous RP excess;
+  \item \textbf{Ground-based spectroscopic archives:} examining the primary archival RAVE DR6 spectrum of RAVE\,J215812.8$-$135411 and querying GALAH, APOGEE, SDSS-V BOSS, LAMOST, and DESI; and
+  \item \textbf{Within-star all-wavelength spike census:} scanning all 42 RVS epochs of \target\ across every interior wavelength bin to measure the empirical noise floor, pixel autocorrelation, and full-band spike rate.
+\end{enumerate}
+
+Throughout this study, every numerical quantity is derived directly from primary data files we downloaded and inspected; every unreachable external archive is explicitly named; and verified observational measurements are strictly separated from physical inference.
+
+% ==============================================================================
+\section{Data Sources and Target Reproduction}
+\label{sec:data}
+% ==============================================================================
+
+\subsection{Primary Datasets and Archive Reachability}
+All target time series (42 RVS epoch spectra, 1 RVS mean spectrum, 69 photometric epochs, 73 astrometric epochs, and \texttt{gaia\_source} parameters) were downloaded from the Flatiron Institute Bhumi \gaia\ DR4 API (\texttt{gaia\_dr4\_\allowbreak 6840450861648293504.h5}). Per-CCD combination metadata were verified via ESA TAP (\texttt{gaiadr4.rvs\_transit\_description} and \texttt{gaiadr4.xp\_summary}). Same-transit neighbour RVS spectra were extracted directly from ESA's official DR4 CDN shards \texttt{RvsEpochSpectrum\allowbreak GoldenSample\_B313\_001\_004.parquet} and \texttt{\_005.parquet} ($20{,}324$ epoch spectra across $578$ unique stars), with coordinates and magnitudes retrieved from \texttt{gaiadr4.gaia\_source}. Target XP epoch spectra ($69$ transits) were extracted via HTTP Range queries from ESA's \texttt{XpEpochSpectrum\allowbreak GoldenSample\_B313\_001\_003.parquet} and wavelength-calibrated using the official \gaia\ DR4 RP dispersion table \texttt{rp\_dr4\_v198u-q18\_\allowbreak dispersion.npz} \citep{montegriffo2026xp}. Archival ground spectra and catalogues were queried via AIP RAVE TAP \citep{steinmetz2020ravedr6}, NOIRLab Astro Data Lab \citep{desi2025dr1}, SDSS DR17/DR19 SkyServer \citep{abdurrouf2022sdssdr17}, GAVO TAP, and the Harvard CfA VizieR mirror \citep{buder2021galahdr3}.
+
+\begin{table*}[t]
+\centering
+\caption{Baseline reproduction of the two claimed \gaia\ DR4 RVS spikes in \target\ (\gid), fitted directly to leave-one-out 41-epoch median residuals.}
+\label{tab:target_fits}
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{lccccccc}
+\toprule
+Event (UTC) & \texttt{transit\_id} & CCDs (debl) & $\zeta$ & $v_{\mathrm{bary}}$ & $\lambda_{\mathrm{bary}}$ / $\lambda_{\mathrm{rest}}$ / $\lambda_{\mathrm{sc}}$ & Gaussian Fit ($A$, $\sigma$, EW) & Peak Res / $z$ \\
+ & & & (arcmin) & ($\kms$) & (nm, vacuum) & & (bin 783) \\
+\midrule
+Hit 1 (2016-11-14 22:14:16) & \texttt{61549020668122675} & 3 (0) & $-7.82$ & $-30.289$ & $865.5932$ / $865.6851$ / $865.6806$ & $+0.277\pm 0.055$, $1.27$\,px, $0.0221$\,nm & $+0.261$ / $+3.84$ \\
+Hit 2 (2016-12-31 17:26:17) & \texttt{64137114522928796} & 3 (0) & $+5.76$ & $-22.148$ & $865.5854$ / $865.6773$ / $865.6493$ & $+0.362\pm 0.072$, $1.29$\,px, $0.0293$\,nm & $+0.364$ / $+4.12$ \\
+\midrule
+\multicolumn{8}{p{17.5cm}}{\footnotesize\textit{Note:} $\Delta\lambda(\mathrm{Hit\,2}-\mathrm{Hit\,1}) = -0.0077\,\mathrm{nm}$ ($-0.31$\,bins) barycentric vs.\ $-0.0313\,\mathrm{nm}$ ($-1.25$\,bins) spacecraft frame; $\lambda_{\mathrm{rest}} = \lambda_{\mathrm{bary}}/(1+\mathrm{RV}/c)$ with $\mathrm{RV}=-31.825\kms$.} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_target_rvs_events.pdf}
+  \caption{Independent reproduction of the two claimed narrowband RVS spikes in \target. \textbf{(a, b)} Normalized epoch RVS spectra for Hit~1 (2016-11-14, PFoV) and Hit~2 (2016-12-31, FFoV) overlaid with the leave-one-out 41-epoch median template (dashed) and free Gaussian fits (gold). Hit~2 also exhibits the dataset's largest single-pixel negative outlier ($-4.31\sigma$ at $865.300\,\mathrm{nm}$). \textbf{(c)} Residual flux overlay in the barycentric frame alongside the flat 2019-11-15 identical-PA control transit (\texttt{122143384183005960}), showing alignment within $-0.0077\,\mathrm{nm}$. \textbf{(d)} Same residuals transformed to the spacecraft detector frame, where Earth's $+8.14\kms$ orbital velocity change shifts the two spikes apart by $-0.0313\,\mathrm{nm}$ ($-1.25$\,bins).}
+  \label{fig:target_rvs}
+\end{figure*}
+
+For complete transparency, the following endpoints were unreachable or returned errors during our verification runs on 2026 December~13: (i) AAO Data Central (\texttt{datacentral.org.au} and \texttt{cloud.datacentral.org.au}) timed out on connect, preventing direct GALAH DR4 access (GALAH DR3 was queried successfully via VizieR CfA); (ii) CDS Strasbourg (\texttt{tapvizier.cds.unistra.fr} timed out; \texttt{vizier.cds.unistra.fr} and \texttt{simbad.cds.unistra.fr} returned HTTP~404; superseded by \texttt{vizier.cfa.harvard.edu}); (iii) LAMOST's \texttt{www.lamost.org} endpoints redirected to NADC OAuth (DR9) or returned JSON \texttt{Not Found} (DR10--DR12; DR5--DR7 were queried via GAVO TAP and VizieR CfA); (iv) NOIRLab SPARCL returned HTTP~404 (superseded by NOIRLab Data Lab TAP); and (v) ESA DataLink reset connections while ESA TAP exhibited intermittent HTTP~503 load shedding (bypassed using direct ESA CDN Parquet downloads).
+
+\subsection{Target Baseline Reproduction}
+We independently confirm both claimed features in the public \gaia\ DR4 RVS epoch spectra (Table~\ref{tab:target_fits}, Fig.~\ref{fig:target_rvs}). In \texttt{gaiadr4.rvs\_transit\_description}, both transits report \texttt{is\_ccd\_valid = (true, true, true)}, \texttt{ccd\_invalid\_reason = (0, 0, 0)}, and \texttt{ccd\_used\_in\_combine = (true, true, true)}. Decoding the sparse exception arrays (\texttt{index} and \texttt{combined\_ccd\_in\_index}) confirms that all bins across $780\text{--}787$ ($865.50\text{--}865.675\,\mathrm{nm}$) combine all three RVS CCDs in both epochs, with zero deblending flags. Both profiles match \gaia's unresolved optical LSF ($\sigma \approx 1.27\text{--}1.29$\,bins) with equivalent widths $\mathrm{EW}=0.0221\,\mathrm{nm}$ (Hit~1) and $0.0293\,\mathrm{nm}$ (Hit~2), shifting apart by $-1.25$\,bins in the spacecraft frame while aligning within $-0.31$\,bins in the barycentric frame.
+
+% ==============================================================================
+\section{Check 1: Same-Transit Neighbours}
+\label{sec:check1}
+% ==============================================================================
+
+\subsection{Sample Selection and Detector Projection}
+To test whether either spike arose from a scan-wide instrumental artefact, scattered-light ghost, or focal-plane particle event, we extracted all stars in \texttt{RvsEpochSpectrum\allowbreak GoldenSample\_B313\_001\_004.parquet} and \texttt{\_005.parquet} observed within $|\Delta t| \le 300\,\mathrm{s}$ of Hit~1 ($t_{\mathrm{TCB}}=2509.9276\,\mathrm{d}$) or Hit~2 ($t_{\mathrm{TCB}}=2556.7276\,\mathrm{d}$) having at least $5$ RVS epochs so each star forms its own leave-one-out median template. This yields \textbf{349 unique neighbour stars} for Hit~1 ($\Delta t \in [-113.3, +97.9]\,\mathrm{s}$; $194$ within $\pm 60\,\mathrm{s}$; $290$ clean 3-CCD unblended) and \textbf{286 unique neighbour stars} for Hit~2 ($\Delta t \in [-114.2, +73.9]\,\mathrm{s}$; $185$ within $\pm 60\,\mathrm{s}$; $236$ clean 3-CCD unblended).
+
+Projecting each neighbour's \texttt{gaiadr4.gaia\_source} coordinates onto the exact scan position angle of \target\ ($\mathrm{PA}=-65.029^{\circ}$ for Hit~1; $-32.424^{\circ}$ for Hit~2) yields along-scan offsets $\Delta\mathrm{AL}$ correlated with $\Delta t$ at $r = +0.9998$ in both scans, confirming sub-arcsecond geometric accuracy. Using $|\Delta\mathrm{AC}| \le 3.0'$ as a conservative same-CCD-row band (each RVS CCD row spans $5.79'$ across-scan), our sample includes \textbf{89 same-row neighbours} for Hit~1 ($46$ within $\pm 60\,\mathrm{s}$) and \textbf{53 same-row neighbours} for Hit~2 ($34$ within $\pm 60\,\mathrm{s}$). Because all neighbours lie within $\sim 1.5^{\circ}$ of \target, their barycentric velocity offsets at the observation epoch are $<0.8\kms$ ($<0.1$\,spectral bin); thus, inspecting bins $781\text{--}786$ ($865.525\text{--}865.650\,\mathrm{nm}$) tests both the identical barycentric wavelength and the identical spacecraft detector pixel simultaneously.
+
+\begin{table}[t]
+\centering
+\caption{Same-transit neighbour RVS audit across \texttt{B313\_001\_004} + \texttt{\_005} ($|\Delta t|\le 300\,\mathrm{s}$, $n_{\mathrm{ep}}\ge 5$).}
+\label{tab:neighbours}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lcc}
+\toprule
+Metric & Hit 1 Scan & Hit 2 Scan \\
+ & (2016-11-14) & (2016-12-31) \\
+\midrule
+Neighbours checked (all / $\pm 60\,\mathrm{s}$) & 349 / 194 & 286 / 185 \\
+Clean 3-CCD unblended neighbours & 290 & 236 \\
+Same CCD row ($|\Delta\mathrm{AC}|\le 3'$, all / $\pm 60\,\mathrm{s}$) & 89 / 46 & 53 / 34 \\
+Bright neighbours ($G < 12.5$) & 68 & 40 \\
+\midrule
+Target noise ratio ($\sigma_{\mathrm{hit}}/\sigma_{\mathrm{med}}$) & $0.932\times$ & $\mathbf{1.268\times}$ \\
+Neighbour noise ratio (med / p90 / max) & $0.83 / 0.99 / 3.32\times$ & $\mathbf{1.91 / 3.59 / 17.64\times}$ \\
+Neighbours with noise ratio $> 1.2\times$ & $10/349$ ($2.9\%$) & $\mathbf{278/286\ (97.2\%)}$ \\
+\midrule
+Neighbours $\ge 4.0\sigma$ at $865.525\text{--}865.650\,\mathrm{nm}$ & $\mathbf{0/349}$ (max $3.81$) & $\mathbf{0/286}$ (max $3.21$) \\
+Same-row max SNR at $865.525\text{--}865.650\,\mathrm{nm}$ & $3.64$ ($0/89\ge 4$) & $2.65$ ($0/53\ge 4$) \\
+Stacked bin-783 residual ($\sigma_{\mathrm{err}}<0.25$) & $+0.0024\pm 0.0044$ & $-0.0015\pm 0.0073$ \\
+\midrule
+All-band ($846\text{--}870\,\mathrm{nm}$) $\mathrm{MF}\ge 5.0\sigma$ (all) & $5/349$ ($1.43\%$) & $5/286$ ($1.75\%$) \\
+All-band $\mathrm{MF}\ge 5.0\sigma$ (clean 3-CCD) & $\mathbf{4/290\ (1.38\%)}$ & $\mathbf{5/236\ (2.12\%)}$ \\
+All-band single-bin $z\ge 5.0$ (max $z$) & $2/349$ ($6.68\sigma$) & $4/286$ ($9.30\sigma$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_same_transit_neighbours.pdf}
+  \caption{Same-transit neighbour control analysis (Check~1). \textbf{(a, b)} Focal-plane sky maps ($\Delta\mathrm{AL}$ vs.\ $\Delta\mathrm{AC}$) of the 349 Hit-1 and 286 Hit-2 neighbours color-coded by per-epoch noise inflation ratio $\sigma_{\mathrm{hit}}/\sigma_{\mathrm{med}}$. While Hit~1 is nominal ($2.9\% > 1.2\times$), Hit~2 suffers severe scan-wide noise inflation ($97.2\% > 1.2\times$, median $1.91\times$, max $17.64\times$), matching Venus stray light at $\sim 30'$. Shaded bands mark the same-CCD-row zone ($|\Delta\mathrm{AC}|\le 3'$). \textbf{(c)} Distribution of neighbour matched-filter SNR in bins $781\text{--}786$ ($865.525\text{--}865.650\,\mathrm{nm}$) relative to \target\ ($5.78\sigma$ and $5.56\sigma$): zero neighbours exceed $3.81\sigma$. \textbf{(d)} Inverse-variance stacked residuals of bright/medium neighbours ($\sigma_{\mathrm{err}}<0.25$) are flat across the target window, yet $1.38\%$ (Hit~1) and $2.12\%$ (Hit~2) of clean 3-CCD neighbours exhibit unflagged $\ge 5\sigma$ spikes elsewhere in $846\text{--}870\,\mathrm{nm}$.}
+  \label{fig:neighbours}
+\end{figure*}
+
+\subsection{Verified Results and Inference}
+Table~\ref{tab:neighbours} and Fig.~\ref{fig:neighbours} reveal a sharply dual picture:
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{Wavelength-specific cleanliness (verified):} Zero of $349$ Hit-1 neighbours (max $3.81\sigma$, median $0.88\sigma$) and zero of $286$ Hit-2 neighbours (max $3.21\sigma$, median $0.67\sigma$) reach $\mathrm{MF\ SNR}\ge 4.0$ anywhere in bins $781\text{--}786$. Inverse-variance stacks of bright/medium neighbours ($\mathrm{med\_err}<0.25$) are flat to better than $0.5\%$ at bin~783 ($+0.0024\pm 0.0044$ for $N=107$ on Hit~1; $-0.0015\pm 0.0073$ for $N=34$ on Hit~2). This rules out a scan-wide or row-wide fixed-wavelength ghost line at $865.58\,\mathrm{nm}$.
+  \item \textbf{Severe scan-wide disturbance during Hit~2 (verified):} Whereas Hit~1 is unusually clean (neighbour median noise ratio $0.825\times$, only $2.9\% > 1.2\times$), \textbf{97.2\% ($278/286$)} of Hit-2 neighbours suffer inflated flux uncertainties, with median $1.909\times$, 90th percentile $3.593\times$, and maximum $17.638\times$. \target\ itself exhibits a $1.268\times$ noise inflation during Hit~2 alongside a dropped broadband $G_{\mathrm{RP}}$ photometric point (\texttt{rp\_mag = NaN}). This independently confirms the Venus stray-light environment ($\sim 30'$ off-axis) flagged in \citet{buccellato2026skydex}.
+  \item \textbf{Non-trivial background rate of surviving $\ge 5\sigma$ 3-CCD spikes (verified):} Scanning across all wavelengths ($846\text{--}870\,\mathrm{nm}$) within just these two transits, $4/290$ ($1.38\%$) of clean 3-CCD Hit-1 neighbours and $5/236$ ($2.12\%$) of clean 3-CCD Hit-2 neighbours show unflagged $\mathrm{MF\ SNR}\ge 5.0$ positive spikes (up to $6.48\sigma$ on Hit~1 and $7.40\sigma$ on Hit~2), plus single-bin spikes up to $9.17\sigma$ in \texttt{6839797266409796608} just $\Delta t = -1.93\,\mathrm{s}$ from Hit~2. \emph{Inference:} Consistent with DPAC validation reports of narrow artefacts surviving the 3-CCD combination \citep{blomme2026rvs,sartoretti2026rvs}, unflagged $\sim 5\sigma$ localized spikes are not exceedingly rare in DR4 RVS epochs and occur at a slightly elevated rate in the stray-light-degraded Hit-2 scan.
+\end{itemize}
+
+% ==============================================================================
+\section{Check 2: Gaia DR4 BP/RP (XP) Epoch Spectra}
+\label{sec:check2}
+% ==============================================================================
+
+\subsection{Data Extraction and Wavelength Calibration}
+Although the Bhumi single-source HDF5 omits XP spectra, ESA's \texttt{XpEpochSpectrum\allowbreak GoldenSample\_B313\_001\_003.parquet} contains \textbf{69 XP epoch spectra} for \target, of which $66$ have complete 60-sample RP profiles ($\ge 40$ finite samples). Crucially, \textbf{both exact hit transits are present} with zero masked samples:
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{Hit~1} (\texttt{61549020668122675}): BP observed at $22{:}13{:}44\,\mathrm{UTC}$ and RP at $22{:}13{:}52\,\mathrm{UTC}$ (\textbf{24\,s prior to RVS}), \texttt{rp\_gate = 4}, \texttt{window\_class = 0}, median per-sample $\mathrm{SNR}=207.6$. Broadband \texttt{epoch\_photometry} yields $\mathrm{RP\_flux} = 535{,}861.8 \pm 352.8\,e^-\,\mathrm{s}^{-1}$ vs.\ the 44-epoch median $535{,}308.3$ ($\mathrm{std}=1{,}266.5$), i.e., $+0.10\%$ ($+0.44\sigma$).
+  \item \textbf{Hit~2} (\texttt{64137114522928796}): BP observed at $17{:}25{:}46\,\mathrm{UTC}$ and RP at $17{:}25{:}54\,\mathrm{UTC}$ (\textbf{23\,s prior to RVS}), \texttt{rp\_gate = 4}, \texttt{window\_class = 1}, \texttt{rp\_ccd\_proc\_flags = 3200}, median per-sample $\mathrm{SNR}=208.5$. Although broadband \texttt{rp\_mag} is \texttt{NaN} in \texttt{epoch\_photometry}, the full 60-sample RP spectrum is preserved in the Golden Sample Parquet release.
+\end{itemize}
+
+Using the official \gaia\ DR4 RP external dispersion table \citep[\texttt{rp\_dr4\_v198u-q18\_\allowbreak dispersion.npz};][]{montegriffo2026xp}, the claimed barycentric wavelength $865.585\,\mathrm{nm}$ maps precisely to pseudo-wavelength $u = 37.480$, where the local dispersion is
+\begin{equation}
+  \left.\frac{\mathrm{d}\lambda}{\mathrm{d}u}\right|_{865.6\,\mathrm{nm}} = 12.403\,\mathrm{nm\,sample}^{-1}.
+\end{equation}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../figures/fig4_xp_rp_epoch_spectra.pdf}
+  \caption{\gaia\ DR4 RP epoch spectrophotometry of \target\ (Check~2; $N=66$ valid RP epochs). \textbf{(a)} Physical-wavelength RP flux profile calibrated via \citet{montegriffo2026xp}, marking the RVS bandpass ($846\text{--}870\,\mathrm{nm}$) and $865.585\,\mathrm{nm}$ ($u=37.48$, $12.40\,\mathrm{nm\,px}^{-1}$). \textbf{(b)} Local-detrended RP fractional residuals for Hit~1 ($-0.57\%$) and Hit~2 ($-1.28\%$) over the empirical $\pm 1\sigma$ and $\pm 3\sigma$ epoch scatter bands. The gold curve shows the expected RP bump ($+0.14\%$, $\sim 0.14\sigma$) from a narrow line matching Hit~2's RVS equivalent width, demonstrating physical insensitivity.}
+  \label{fig:xp_rp}
+\end{figure}
+
+\subsection{Residual Measurement and Physical Dilution Limit}
+Because across-scan window centring introduces smooth $\sim 1\text{--}2\%$ continuum tilts between individual RP transits \citep{carrasco2021xp}, we normalized each RP epoch over its active interior and subtracted a local linear fit across flanking samples ($\pm 3$ to $\pm 6$ pseudo-wavelength units) around each grid point (Fig.~\ref{fig:xp_rp}). Across all $66$ valid RP epochs at $865.585\,\mathrm{nm}$ ($u=37.480$), the empirical $1\sigma$ single-epoch detrended scatter is $1.017\%$ ($0.921\%$ for a 3-sample mean spanning $854\text{--}877\,\mathrm{nm}$; formal photon noise $0.38\%$). Neither hit shows a positive excess:
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{Hit~1:} $-0.568\%$ ($-0.56\sigma_{\mathrm{emp}}$; 3-sample mean $-0.413\%$, $-0.45\sigma_{\mathrm{emp}}$); max positive detrended bump anywhere in $u=20\text{--}44$ is $+0.65\%$ ($+1.21\sigma$).
+  \item \textbf{Hit~2:} $-1.276\%$ ($-1.25\sigma_{\mathrm{emp}}$; 3-sample mean $-1.308\%$, $-1.42\sigma_{\mathrm{emp}}$); max positive detrended bump anywhere in $u=20\text{--}44$ is $+0.65\%$ ($+1.78\sigma$).
+\end{itemize}
+
+\emph{Inference:} While RP epoch spectra clearly exist for both exact hit transits and show zero excess, \textbf{RP cannot test the claimed narrowband RVS spikes}. An unresolved emission line of $\mathrm{EW}=0.0221\,\mathrm{nm}$ (Hit~1) or $0.0293\,\mathrm{nm}$ (Hit~2) diluted across RP's $12.403\,\mathrm{nm\,sample}^{-1}$ dispersion and $\sim 1.7$-sample LSF ($\sim 21\,\mathrm{nm}$ effective width) produces a peak fractional RP bump of only
+\begin{equation}
+  \frac{\Delta F_{\mathrm{RP}}}{F_{\mathrm{RP}}} \approx \frac{\mathrm{EW}}{1.7\,(\mathrm{d}\lambda/\mathrm{d}u)} \approx +0.10\%\text{ to }+0.14\%,
+\end{equation}
+which is $\sim 0.1\text{--}0.3\sigma$ below RP's single-epoch scatter ($3\sigma$ upper limit $<3.05\%$, $\mathrm{EW}<0.64\,\mathrm{nm}$, or $22\text{--}29\times$ brighter than the RVS spikes). Furthermore, RP transits $23\text{--}24\,\mathrm{s}$ \emph{before} RVS, so a sub-$20\,\mathrm{s}$ flash on RVS would be absent in RP regardless of brightness.
+
+% ==============================================================================
+\section{Check 3: Ground-Based Spectroscopic Archives}
+\label{sec:check3}
+% ==============================================================================
+
+\begin{table*}[t]
+\centering
+\caption{Multi-archive ground-based spectroscopic search around \target\ ($\alpha=329.553383^{\circ}$, $\delta=-13.903026^{\circ}$).}
+\label{tab:archives}
+\footnotesize
+\resizebox{\textwidth}{!}{\begin{tabular}{llllp{6.2cm}}
+\toprule
+Survey & Service(s) Queried & Spectrum? & Covers 865.68\,nm? & Findings \& Verification Status \\
+\midrule
+\textbf{RAVE DR6} & AIP RAVE TAP + FITS & \textbf{YES} & Yes ($841.9\text{--}878.5$\,nm air) & Obs.\ \texttt{20090924\_2158m12\_143} (2009-09-24, $\mathrm{SNR}=39$, $\mathrm{HRV}=-31.62\kms$). Zero emission at $865.680$\,nm rest vac ($3\sigma$ $\mathrm{EW}<0.0047$\,nm). \\
+\textbf{GALAH} & DR3: VizieR CfA (\texttt{J/MNRAS/506/150}); DR4: Data Central & \textbf{NO} (DR3); DR4 unverified & No ($471\text{--}789$\,nm in 4 arms) & $0$ matches in $30''$ in DR3 ($12$ lines in $1^{\circ}$ sanity check). \texttt{datacentral.org.au} timed out (DR4 unreachable); HERMES misses $865.68$\,nm regardless. \\
+\textbf{APOGEE / BOSS} & SDSS DR17 + DR19 SkyServer; VizieR \texttt{III/286} & \textbf{NO} & APOGEE: No ($H$-band); BOSS: Yes & $0$ matches in $\pm 0.01^{\circ}$ across \texttt{apogeeStar}, \texttt{mwm\_apogee\_allstar} (78 in $1^{\circ}$), \texttt{apogee\_drp\_allstar}, and optical \texttt{mwm\_boss\_allstar} (45 in $1^{\circ}$). \\
+\textbf{LAMOST} & GAVO TAP (DR5/6); VizieR CfA (DR7) & \textbf{NO} (DR5--7) & LRS: Yes ($370\text{--}900$\,nm) & $0$ matches in DR5--DR7; target ($\delta=-13.90^{\circ}$) lies south of LAMOST's $-10^{\circ}$ limit ($0$ stars in \texttt{lamost5.data} at $\delta<-11^{\circ}$). DR9--12 APIs OAuth/404. \\
+\textbf{DESI} & NOIRLab Data Lab (\texttt{desi\_edr/dr1.zpix}) & \textbf{NO} & Yes ($360\text{--}980$\,nm) & $0$ matches in $\pm 0.01^{\circ}$ ($155$ objects in $1^{\circ}$, $0$ in $0.5^{\circ}$). Target ($G=11.0$) is far brighter than DESI's faint MWS range ($r>16$). \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../figures/fig5_rave_dr6_comparison.pdf}
+  \caption{Archival ground-based RAVE DR6 spectrum of RAVE\,J215812.8$-$135411 (Check~3). \textbf{(a)} Full Ca\,\textsc{ii} triplet overlay comparing RAVE DR6 (2009-09-24, converted from rest-frame air to vacuum via \citealt{ciddor1996refractive}) with the \gaia\ DR4 rest-frame mean RVS spectrum smoothed to $R=7{,}500$ ($r=0.9721$). \textbf{(b)} Zoom on $865.680\,\mathrm{nm}$ rest vacuum ($865.442\,\mathrm{nm}$ rest air), showing null emission in 2009 ($\mathrm{EW}<0.0047\,\mathrm{nm}$ at $3\sigma$) against the $14.0\sigma$ and $18.6\sigma$ peaks that \gaia's Hit~1 and Hit~2 equivalent widths would have produced in RAVE.}
+  \label{fig:rave}
+\end{figure}
+
+We systematically queried five major ground-based spectroscopic archives (Table~\ref{tab:archives}). Only \textbf{RAVE DR6} \citep{steinmetz2020ravedr6} contains an archival spectrum of \target\ (RAVE\,J215812.8$-$135411; \texttt{rave\_obs\_id = 20090924\_2158m12\_143}, observed 2009 September~24, $\alpha_{\mathrm{in}}=329.553375^{\circ}$, $\delta_{\mathrm{in}}=-13.903000^{\circ}$, $0.04''$ from \gaia\ DR4). The SPARV radial velocity is $\mathrm{HRV} = -31.619 \pm 0.988\kms$, fully consistent with \gaia\ DR4 ($-31.825 \pm 0.192\kms$), with median $\mathrm{SNR}=38.99$ across $981$ linear pixels ($8418.93\text{--}8785.21\,\text{\AA}$, step $0.3738\,\text{\AA}$, $R\approx 7{,}500$).
+
+Because RAVE DR6 SPARV spectra are delivered in stellar rest-frame \emph{air} wavelengths whereas \gaia\ RVS uses \emph{vacuum} wavelengths, we converted the RAVE wavelength grid to vacuum via the standard \citet{ciddor1996refractive} refractive index relation ($\Delta\lambda_{\mathrm{vac}-\mathrm{air}} = +0.2378\,\mathrm{nm}$ at $865.5\,\mathrm{nm}$). Cross-correlating against \target's \gaia\ DR4 rest-frame RVS mean spectrum across $848\text{--}868\,\mathrm{nm}$ confirms an almost exact match ($r = 0.97213$, residual offset $-0.0060\,\mathrm{nm} = -2.08\kms$, within RAVE's zero-point precision; Fig.~\ref{fig:rave}a).
+
+At the target rest-frame vacuum wavelength of $865.680\,\mathrm{nm}$ ($865.442\,\mathrm{nm}$ rest air), the 2009 RAVE spectrum shows \textbf{zero emission} (Fig.~\ref{fig:rave}b). Relative to the Gaia mean RVS spectrum smoothed to $R=7{,}500$ (clean-continuum residual $\mathrm{RMS}=0.0196$, median formal error $0.0258$), the observed RAVE normalized flux is $0.9398$ at $865.671\,\mathrm{nm}$ and $0.9145$ at $865.709\,\mathrm{nm}$. A matched-filter fit for an unresolved $R=7{,}500$ emission line ($\sigma_{\mathrm{LSF}}=0.0490\,\mathrm{nm}$) gives $A = -0.0684 \pm 0.0128$ ($\mathrm{EW} = -0.0084 \pm 0.0016\,\mathrm{nm}$), establishing a \textbf{$3\sigma$ upper limit of $\mathrm{EW} < 0.0047\,\mathrm{nm}$}---$4.7\times$ to $6.2\times$ deeper than the two \gaia\ spikes, which would have appeared as $+18.0\%$ ($14.0\sigma$) and $+23.9\%$ ($18.6\sigma$) peaks in RAVE.
+
+\emph{Inference:} The RAVE DR6 spectrum decisively rules out a steady, persistent emission line of the \gaia\ spikes' strength in September 2009. Crucially, however, \textbf{the absence of a line in a single 2009 ground exposure does not disprove an intermittent or transient laser}, just as the line is absent in $40$ of the $42$ \gaia\ DR4 epochs observed between 2014 and 2019.
+
+% ==============================================================================
+\section{Check 4: Within-Star All-Wavelength Spike Census}
+\label{sec:check4}
+% ==============================================================================
+
+\subsection{Autocorrelation Calibration and Exhaustive Scan}
+To test whether \target's RVS epoch spectra are unusually noisy or populated with random spikes, we scanned all $42$ RVS epochs across all $937$ interior bins ($846.30\text{--}869.70\,\mathrm{nm}$; $39{,}085$ valid epoch-bins; outer 12 edge bins checked separately with $\max|z|<4.0$) using leave-one-out median residuals and a Gaia LSF matched filter ($\sigma=1.27$\,bins) with local flanking baseline subtraction.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_within_star_census.pdf}
+  \caption{Exhaustive within-star spike census across all 42 \gaia\ DR4 RVS epochs of \target\ (Check~4). \textbf{(a)} Full 2D epoch-vs-wavelength map of empirically calibrated matched-filter SNR ($\mathrm{SNR}_{\mathrm{nom}}/1.151$). Hit~1 (epoch~7) and Hit~2 (epoch~9) stand out as the sole features above $+4.5\sigma_{\mathrm{cal}}$ and align on bin~783--784. \textbf{(b)} Probability density of all $39{,}085$ interior matched-filter scores before (dashed) and after (shaded) calibrating for lag-1 pixel autocorrelation ($r=+0.226$, $\sigma_{\mathrm{MAD}}=1.151$) compared to $\mathcal{N}(0,1)$. \textbf{(c)} Peak single-bin residual vs.\ calibrated SNR for all 18 positive detections ($\mathrm{SNR}_{\mathrm{nom}}\ge 3.5$), showing a clear separation between the two 865.68\,nm hits and all other peaks.}
+  \label{fig:census}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Complete census of all positive matched-filter peaks with nominal $\mathrm{SNR}\ge 4.0$ ($\mathrm{SNR}_{\mathrm{cal}}\ge 3.5$) across all 42 RVS epochs and 937 interior wavelength bins ($39{,}085$ epoch-bins) of \target.}
+\label{tab:census}
+\footnotesize
+\resizebox{\textwidth}{!}{\begin{tabular}{cccccccccccc}
+\toprule
+Rank & Ep.\# & Date (UTC) & \texttt{transit\_id} & CCDs (debl) & $\lambda_{\mathrm{bary}}$ & $\lambda_{\mathrm{rest}}$ & Nom.\ SNR & Cal.\ SNR & MF Amp & Peak Res ($z$) & Fit $\sigma$ \\
+ & & & & & (nm) & (nm) & ($\sigma$) & ($\sigma_{\mathrm{cal}}$) & & & (bins) \\
+\midrule
+\textbf{1} & \textbf{7} & \textbf{2016-11-14 22:14:16} & \texttt{61549020668122675} & \textbf{3 (0)} & \textbf{865.593} & \textbf{865.685} & \textbf{+5.78} & \textbf{+5.02} & \textbf{+0.257} & \textbf{+0.261 (+3.84)} & \textbf{1.22} \\
+\textbf{2} & \textbf{9} & \textbf{2016-12-31 17:26:17} & \texttt{64137114522928796} & \textbf{3 (0)} & \textbf{865.584} & \textbf{865.676} & \textbf{+5.56} & \textbf{+4.83} & \textbf{+0.323} & \textbf{+0.364 (+4.12)} & \textbf{1.16} \\
+3 & 23 & 2017-07-02 19:29:46 & \texttt{74260579661706451} & 3 (0) & 852.008 & 852.099 & +4.79 & +4.16 & +0.193 & +0.163 (+2.65) & 1.38 \\
+4 & 40 & 2019-12-12 00:51:58 & \texttt{123597334210835431} & 2 (0) & 865.905 & 865.997 & +4.32 & +3.75 & +0.261 & +0.185 (+2.02) & 2.45 \\
+5 & 33 & 2018-10-16 14:20:05 & \texttt{100293154299343640} & 3 (0) & 847.733 & 847.823 & +4.22 & +3.67 & +0.183 & +0.189 (+2.86) & 2.09 \\
+\midrule
+\multicolumn{12}{p{18.5cm}}{\footnotesize\textit{Note:} Ranks 6--18 span $\mathrm{SNR}_{\mathrm{nom}}=3.46\text{--}3.82$ ($\mathrm{SNR}_{\mathrm{cal}}=3.01\text{--}3.32$). Negative-dip symmetry check: $1$ dip $\le -5.0\sigma_{\mathrm{nom}}$ ($-4.40\sigma_{\mathrm{cal}}$, broad $\sigma=3.63$\,bins at $850.10$\,nm on 2017-07-03), $10$ dips $\le -4.0\sigma_{\mathrm{nom}}$ ($9 \le -3.5\sigma_{\mathrm{cal}}$).} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+Inspecting the empirical noise properties across all $38{,}809$ interior single-bin $z$-scores yields $\mathrm{std}(z)=0.8788$ ($\mathrm{MAD}\times 1.4826 = 0.8674$) and a significant \textbf{lag-1 pixel autocorrelation of $r = +0.2260$} (lag-2 $r=+0.0101$), arising from spectral resampling onto the $0.025\,\mathrm{nm}$ barycentric grid. Because a matched filter sums adjacent positively correlated pixels, its naive uncorrelated variance underestimates the true noise: the empirical robust scatter of nominal matched-filter SNR across all $39{,}085$ epoch-bins is $\sigma_{\mathrm{MAD}} = \mathbf{1.1508}$ ($\mathrm{std}=1.1610$; per-epoch range $0.982\text{--}1.365$, with Hit~1 at $1.049$ and Hit~2 at $1.135$). Dividing nominal scores by $1.1508$ yields empirically calibrated Gaussian significances $\mathrm{SNR}_{\mathrm{cal}}$ (Fig.~\ref{fig:census}b).
+
+\subsection{Census Results}
+Across the entire 42-epoch dataset (Table~\ref{tab:census}, Fig.~\ref{fig:census}):
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{Matched-filter positive peaks:} Only \textbf{2} peaks reach $\mathrm{SNR}_{\mathrm{nom}} \ge 5.0$ ($\mathrm{SNR}_{\mathrm{cal}} \ge 4.5$)---namely \textbf{Hit~1} ($+5.78\sigma_{\mathrm{nom}}$, $+5.02\sigma_{\mathrm{cal}}$) and \textbf{Hit~2} ($+5.56\sigma_{\mathrm{nom}}$, $+4.83\sigma_{\mathrm{cal}}$). Between $4.0$ and $5.0\sigma_{\mathrm{nom}}$, only $3$ additional peaks appear (rank~\#3 on 2017-07-02 at $852.008\,\mathrm{nm}$, $+4.16\sigma_{\mathrm{cal}}$, peak $+0.163$; rank~\#4 on 2019-12-12, 2-CCD, broader $\sigma=2.45$\,bins at $865.905\,\mathrm{nm}$, $+3.75\sigma_{\mathrm{cal}}$; rank~\#5 on 2018-10-16 at $847.733\,\mathrm{nm}$, $+3.67\sigma_{\mathrm{cal}}$), and $18$ total reach $\mathrm{SNR}_{\mathrm{cal}}\ge 3.0$.
+  \item \textbf{Multi-bin amplitude runs ($\ge 3$ consecutive bins $\ge +15\%$):} Only $5$ runs occur across all $42$ epochs: the $2$ claimed clean 3-CCD hits (peak $+26.1\%$ and $+36.4\%$) plus $3$ low-significance ripples ($\mathrm{SNR}_{\mathrm{cal}}=1.62\text{--}2.91$) in noisy/deblended epochs (Ep.\,14 \texttt{debl=3}, Ep.\,25 \texttt{1-CCD, debl=1}).
+  \item \textbf{Single-bin $|z|\ge 4.0$ outliers ($40{,}362$ total bins):} Only $3$ bins reach $|z|\ge 4.0$: Hit~2 bin~783 ($z=+4.12$), Hit~2 bin~772 ($z=-4.31$ at $865.300\,\mathrm{nm}$, just $11$ bins blueward of Hit~2's spike), and Ep.\,24 bin~292 ($z=-4.11$ at $853.300\,\mathrm{nm}$).
+\end{itemize}
+
+\emph{Inference:} Check~4 is the cleanest positive test of the four: \target's RVS time series is not riddled with random spikes, and the two claimed late-2016 hits are clearly unique within the star's own 42 epochs. However, lag-1 correlation reduces their individual calibrated significances to $5.02\sigma$ and $4.83\sigma$, and the presence of a $-4.31\sigma$ 1-pixel outlier in Hit~2 just $0.275\,\mathrm{nm}$ away underscores Hit~2's elevated stray-light noise.
+
+% ==============================================================================
+\section{Discussion and Final Verdict}
+\label{sec:verdict}
+% ==============================================================================
+
+Synthesizing all four independent checks produces a nuanced, quantitative assessment:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \textbf{Factors that modestly strengthen the anomaly:} Check~4 demonstrates that \target\ is intrinsically quiet across its 42 RVS epochs and that the two $865.68\,\mathrm{nm}$ spikes stand alone above $+4.5\sigma_{\mathrm{cal}}$ ($+5.02\sigma_{\mathrm{cal}}$ and $+4.83\sigma_{\mathrm{cal}}$). Check~1 rules out any scan-wide or CCD-row-wide fixed-wavelength ghost at $865.58\,\mathrm{nm}$ across $349$ Hit-1 and $286$ Hit-2 same-scan neighbours.
+  \item \textbf{Factors that weaken confidence in an external origin:} Check~1 independently confirms that Hit~2 sits inside a severely stray-light-degraded scan affecting $97.2\%$ of neighbours (median noise $1.91\times$, up to $17.64\times$; dropped target $G_{\mathrm{RP}}$ photometry; adjacent $-4.31\sigma$ 1-pixel outlier). Equally important, $1.38\%$ (Hit~1) to $2.12\%$ (Hit~2) of clean 3-CCD same-scan neighbours exhibit unflagged $\ge 5.0\sigma$ positive spikes somewhere in $846\text{--}870\,\mathrm{nm}$, demonstrating that localized $\sim 5\sigma$ instrumental/particle spikes regularly survive DPAC's 3-CCD combination \citep{blomme2026rvs}. Meanwhile, lag-1 pixel correlation ($r=0.226$) lowers the calibrated individual significances of both hits by $13\%$.
+  \item \textbf{Inconclusive external checks:} Check~2 shows no RP excess on either exact hit transit, but RP's $12.40\,\mathrm{nm\,sample}^{-1}$ dispersion dilutes the claimed narrow lines to $\sim 0.10\text{--}0.14\%$ ($\sim 0.1\text{--}0.3\sigma$) and precedes RVS by $23\text{--}24\,\mathrm{s}$. Check~3 confirms null emission in the 2009 RAVE DR6 spectrum ($\mathrm{EW}<0.0047\,\mathrm{nm}$ at $3\sigma$) and zero coverage in GALAH DR3, APOGEE DR17/DR19, BOSS DR19, LAMOST DR5--7, and DESI EDR/DR1, excluding persistent 2009 emission without ruling out an intermittent burst.
+\end{enumerate}
+
+\textbf{Final Verdict:} Taken together, the evidence for a real external signal \textbf{stays roughly the same---leaning slightly weaker on balance---and remains unproven, falling well short of supporting a technosignature.} Public \gaia\ DR4 data products cannot break the degeneracy between localized 1-CCD particle/stray-light artefacts surviving the 3-CCD combination (amplified by look-elsewhere selection across $>6\times 10^5$ stars) and a genuine transient sky line. Decisive resolution requires ESA DPAC CU6 inspection of the six unpublished single-CCD strips (\texttt{RVS1}, \texttt{RVS2}, \texttt{RVS3}) for transits \texttt{61549020668122675} and \texttt{64137114522928796}---where real sky light must appear coherently across all three CCDs whereas a cosmic ray or local detector glitch appears on only one---or an independent third narrowband detection.
+
+% ==============================================================================
+\section*{Author Contributions}
+% ==============================================================================
+\textbf{Siam Siraji} conceived the independent verification framework, defined the four-check scientific protocol and evidentiary standards, supervised the multi-archive investigation, and directed the interpretation and final manuscript. \textbf{Neon} executed the primary data acquisition across ESA \gaia\ DR4 CDN/TAP, Bhumi, RAVE DR6, NOIRLab Data Lab, SDSS, GAVO, and VizieR, implemented the statistical calibration and neighbour-projection pipelines, generated all publication figures and tables, and assembled the LaTeX manuscript and reproducible public archive. Both authors reviewed and approved all verified numbers and the final verdict.
+
+% ==============================================================================
+\section*{Data Availability and Acknowledgements}
+% ==============================================================================
+All compact primary datasets (\gaia\ DR4 target HDF5, 69 extracted XP epoch spectra, RAVE DR6 FITS spectrum, DR4 RP dispersion table), derived neighbour and census tables, reproducible Python scripts, high-resolution figures, and LaTeX source files are publicly archived at \url{https://github.com/SSJ2024/tyc5808-gaia-dr4-verification}. This work made use of data from the European Space Agency (ESA) mission \gaia\ processed by DPAC, the Flatiron Institute Bhumi \gaia\ DR4 mirror, the RAVE DR6 survey (AIP), NOIRLab Astro Data Lab, SDSS, GAVO, and the VizieR catalogue access tool (Harvard CfA mirror).
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
